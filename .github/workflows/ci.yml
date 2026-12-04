@@ -19,3 +19,12 @@ jobs:
         run: python -m compileall -q .
       - name: Run application tests
         run: python -m pytest -v    
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: expense-tracker:latest
