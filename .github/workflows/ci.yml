@@ -25,6 +25,9 @@ jobs:
         run: python -m pytest -v    
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
+      - name: Debug OIDC issuer
+        run: |
+          echo "Checking GitHub OIDC token issuer"  
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
